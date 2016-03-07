@@ -2,309 +2,310 @@ Tools used: [PlantText]
 
 # Person and Events
 `
-' ========================================
-' === Persons 
-' ========================================
+	' ========================================
+	' === Persons 
+	' ========================================
 
-class Person {
-  Lastname
-  Firstname
-  Country
-  ZIP
-  City
-  Street
-  EMail
-  Phone
-  Mobile
-  Birthday
-  Region
-  --
-  AssignToEvent(Event)
-  AssignToTeam(Team, StartDate)
-  
-}
+	class Person {
+	  Lastname
+	  Firstname
+	  Country
+	  ZIP
+	  City
+	  Street
+	  EMail
+	  Phone
+	  Mobile
+	  Birthday
+	  Region
+	  --
+	  AssignToEvent(Event)
+	  AssignToTeam(Team, StartDate)
+	  
+	}
 
-class Company {
-  Name
-  Discount
-}
+	class Company {
+	  Name
+	  Discount
+	}
 
-class Address {
-  Name
-  Country
-  ZIP
-  City
-  Street
-}
+	class Address {
+	  Name
+	  Country
+	  ZIP
+	  City
+	  Street
+	}
 
-enum Region {
-  Deutschland 
-  Österreich
-  Schweiz
-  UK
-  Hamburg
-  HH-Berlin
-  Frankfurt
-  München
-}
+	enum Region {
+	  Deutschland 
+	  Österreich
+	  Schweiz
+	  UK
+	  Hamburg
+	  HH-Berlin
+	  Frankfurt
+	  München
+	}
 
-Person  -up- Company
-Company -up- Address
-Person  -up- Region
+	Person  -up- Company
+	Company -up- Address
+	Person  -up- Region
 
-' ========================================
-' === Events
-' ========================================
-class Event { 
-  Name
-  StartDate
-  EndDate
-  BasePrice
-  --
-  PrintAttandees
-  PrintAssistants
-}
+	' ========================================
+	' === Events
+	' ========================================
+	class Event { 
+	  Name
+	  StartDate
+	  EndDate
+	  BasePrice
+	  --
+	  PrintAttandees
+	  PrintAssistants
+	}
 
-class EventDate {
-  Date
-  StartTime
-  EndTime
-}
+	class EventDate {
+	  Date
+	  StartTime
+	  EndTime
+	}
 
-enum EventState {
-  Planning
-  Open
-  Started
-  Ended
-  Closed
-}
+	enum EventState {
+	  Planning
+	  Open
+	  Started
+	  Ended
+	  Closed
+	}
 
-enum EventType {
-  Forum
-  Seminar
-  ILP
-  ...
-}
+	enum EventType {
+	  Forum
+	  Seminar
+	  ILP
+	  ...
+	}
 
-class Location {
-  Code
-  Address
-}
-
-
-enum EventRoleType {
-  Interested
-  Potential
-  Attandee
-  Event Leader
-  CoLeader
-  Course Supervisor
-  Finance Manager
-  Room Manager
-  Sound Supervisor
-  WelcomeCall
-  Production Team
-  --
-  AssistanceManager
-}
-
-class PersonEventAssignment {
-  Date startdate
-  Date enddate
-}
+	class Location {
+	  Code
+	  Address
+	}
 
 
-Person "many" -right- "many" PersonEventAssignment
-PersonEventAssignment  "many" -right- "many"  Event
-PersonEventAssignment -up- EventRoleType
+	enum EventRoleType {
+	  Interested
+	  Potential
+	  Attandee
+	  Event Leader
+	  CoLeader
+	  Course Supervisor
+	  Finance Manager
+	  Room Manager
+	  Sound Supervisor
+	  WelcomeCall
+	  Production Team
+	  --
+	  AssistanceManager
+	}
 
-Event -up- EventState
-Event -up- EventType
-Event -up- Location
-EventDate "many" -up- "1" Event
+	class PersonEventAssignment {
+	  Date startdate
+	  Date enddate
+	}
 
 
-' ==============================================
-' === Teams
-' ==============================================
+	Person "many" -right- "many" PersonEventAssignment
+	PersonEventAssignment  "many" -right- "many"  Event
+	PersonEventAssignment -up- EventRoleType
 
-class Team {
-  Name
-  Title
-  Description
-  ForEvent
-}
+	Event -up- EventState
+	Event -up- EventType
+	Event -up- Location
+	EventDate "many" -up- "1" Event
 
-enum TeamType {
-  AssistentenProgramm
-  CPTeam
-  Finanzen
-  ProdKurse
-  ForumLeiter
-  SeminarLeiter
-  EinführungsLeiter
-  ...
-}
 
-enum TeamRoleType {
-  Assistant
-  Leader
-}
+	' ==============================================
+	' === Teams
+	' ==============================================
 
-class PersonTeamAssignment {
-  Date startdate
-  Date enddate
-}
+	class Team {
+	  Name
+	  Title
+	  Description
+	  ForEvent
+	}
 
-Person "many" -right- "many" PersonTeamAssignment
-PersonTeamAssignment "many" -right- "many" Team
-PersonTeamAssignment -up- TeamRoleType
+	enum TeamType {
+	  AssistentenProgramm
+	  CPTeam
+	  Finanzen
+	  ProdKurse
+	  ForumLeiter
+	  SeminarLeiter
+	  EinführungsLeiter
+	  ...
+	}
 
-Team -up- TeamType
-Team - Event
+	enum TeamRoleType {
+	  Assistant
+	  Leader
+	}
 
-' ===============================================
-' === Event Informations
-' ===============================================
+	class PersonTeamAssignment {
+	  Date startdate
+	  Date enddate
+	}
 
-EventAttandee         -up-|> PersonEventAssignment
-EventLeader           -up-|> PersonEventAssignment
-EventFinanceManager   -up-|> PersonEventAssignment
-EventRoomManager      -up-|> PersonEventAssignment
-EventSupervisor       -up-|> PersonEventAssignment
-EventAssistant        -up-|> PersonEventAssignment
+	Person "many" -right- "many" PersonTeamAssignment
+	PersonTeamAssignment "many" -right- "many" Team
+	PersonTeamAssignment -up- TeamRoleType
 
-class EventAttandee {
-  RegisteredDate
-  PaidDate
-  PaidAmount
-  ContactedDate
-  ContactedFrom
-  Notes
-  Goal
-}
-class EventFinanceManager {
-  UpdatedPaymentsAt
-  --
-  PrintInvoices
-}
-class EventRoomManager {
-  LocationName
-  LocationBookedAt
-  LocationCosts
-}
-class EventSupervisor {
-  --
-  PrintAttandeeBadges
-}
-class EventLeader {
+	Team -up- TeamType
+	Team - Event
 
-  --
-  ShowStatistics
-}
-class EventAssistant {
-  Notes
-}
+	' ===============================================
+	' === Event Informations
+	' ===============================================
 
-enum AttandeeState {
-  Registered
-  Paid
-  Cancelled
-  In
-  WellBeingOut
-  AdminOut
-  Passed
-}
+	EventAttandee         -up-|> PersonEventAssignment
+	EventLeader           -up-|> PersonEventAssignment
+	EventFinanceManager   -up-|> PersonEventAssignment
+	EventRoomManager      -up-|> PersonEventAssignment
+	EventSupervisor       -up-|> PersonEventAssignment
+	EventAssistant        -up-|> PersonEventAssignment
 
-class AttandeeDates {
-  Attanded?
-}
+	class EventAttandee {
+	  RegisteredDate
+	  PaidDate
+	  PaidAmount
+	  ContactedDate
+	  ContactedFrom
+	  Notes
+	  Goal
+	}
+	class EventFinanceManager {
+	  UpdatedPaymentsAt
+	  --
+	  PrintInvoices
+	}
+	class EventRoomManager {
+	  LocationName
+	  LocationBookedAt
+	  LocationCosts
+	}
+	class EventSupervisor {
+	  --
+	  PrintAttandeeBadges
+	}
+	class EventLeader {
 
-EventAttandee -down- AttandeeState
-EventAttandee -down- AttandeeDates
-AttandeeDates "many" - "many" EventDate
+	  --
+	  ShowStatistics
+	}
+	class EventAssistant {
+	  Notes
+	}
 
-' ===============================================
-' === Team Informations
-' ===============================================
+	enum AttandeeState {
+	  Registered
+	  Paid
+	  Cancelled
+	  In
+	  WellBeingOut
+	  AdminOut
+	  Passed
+	}
 
-TeamAssistant     -up-|> PersonTeamAssignment
-TeamLeader        -up-|> PersonTeamAssignment
+	class AttandeeDates {
+	  Attanded?
+	}
 
-class TeamAssistant {
-  BrandBuddy
-  BrandChampion
-  PersonalGoal
-}
+	EventAttandee -down- AttandeeState
+	EventAttandee -down- AttandeeDates
+	AttandeeDates "many" - "many" EventDate
 
+	' ===============================================
+	' === Team Informations
+	' ===============================================
+
+	TeamAssistant     -up-|> PersonTeamAssignment
+	TeamLeader        -up-|> PersonTeamAssignment
+
+	class TeamAssistant {
+	  BrandBuddy
+	  BrandChampion
+	  PersonalGoal
+	}
 
 `
 
 # Teams (Simple)
-`' ========================================
-' === Persons 
-' ========================================
+`
+	' ========================================
+	' === Persons 
+	' ========================================
 
-class Person {
-  pid
-  Lastname
-  Firstname
-  --
-  AssignToTeam(Team, StartDate)
-  
-}
+	class Person {
+	  pid
+	  Lastname
+	  Firstname
+	  --
+	  AssignToTeam(Team, StartDate)
+	  
+	}
 
-' ==============================================
-' === Teams
-' ==============================================
+	' ==============================================
+	' === Teams
+	' ==============================================
 
-class Team {
-  tid
-  Name
-  Function
-  Description
-  ForEvent
-  TeamLeader
-  DataManager
-  Brandchampion
-}
-
-
-class PersonTeamAssignment {
-  av_id
-  Date startdate
-  Date enddate
-  Signature
-  Filename_AV
-  Date completed_at
-  Person completed_with
-}
+	class Team {
+	  tid
+	  Name
+	  Function
+	  Description
+	  ForEvent
+	  TeamLeader
+	  DataManager
+	  Brandchampion
+	}
 
 
+	class PersonTeamAssignment {
+	  av_id
+	  Date startdate
+	  Date enddate
+	  Signature
+	  Filename_AV
+	  Date completed_at
+	  Person completed_with
+	}
 
-class GoogleDriveAccount {
-  ga_id
-  loginname
-  password
-  changed_at
-  changed_reason
-  changed_by
-  (birthday)
-  (phone_number)
-}
 
-Person "many" -right- "many" PersonTeamAssignment
-PersonTeamAssignment "many" -right- "many" Team
-' PersonTeamAssignment -up- AV
-' PersonTeamAssignment -up- TeamRoleType
 
-' Team -up- TeamType
-Team - Event
-' Team -right- PersonLeader
-' Team -right- PersonData
-' Team -right- PersonChampion
+	class GoogleDriveAccount {
+	  ga_id
+	  loginname
+	  password
+	  changed_at
+	  changed_reason
+	  changed_by
+	  (birthday)
+	  (phone_number)
+	}
 
-GoogleDriveAccount - Team
-GoogleDriveAccount -left- PersonTeamAssignment
+	Person "many" -right- "many" PersonTeamAssignment
+	PersonTeamAssignment "many" -right- "many" Team
+	' PersonTeamAssignment -up- AV
+	' PersonTeamAssignment -up- TeamRoleType
+
+	' Team -up- TeamType
+	Team - Event
+	' Team -right- PersonLeader
+	' Team -right- PersonData
+	' Team -right- PersonChampion
+
+	GoogleDriveAccount - Team
+	GoogleDriveAccount -left- PersonTeamAssignment
+
 
 `
